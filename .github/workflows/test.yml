@@ -1,0 +1,11 @@
+name: dispatch test
+on:
+  repository_dispatch:
+    types: [pipeline_failed]
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          PAYLOAD: ${{ toJson(github.event.client_payload) }}
+        run: echo "payload $PAYLOAD"
